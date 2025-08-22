@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Personagens</title>
+</head>
+<body>
+    <h1>Personagens de IA</h1>
+    
+    <a href="/characters/new">Novo Personagem</a>
+    
+    <div th:if="${message}" th:text="${message}"></div>
+    
+    <div th:each="character : ${characters}">
+        <h3 th:text="${character.name}"></h3>
+        <p>Espécie: <span th:text="${character.species}"></span></p>
+        <p>Nível: <span th:text="${character.startingLevel}"></span></p>
+        <p>Habilidade: <span th:text="${character.specialAbility}"></span></p>
+        <p th:if="${character.bio}">Bio: <span th:text="${character.bio}"></span></p>
+        <p>Criado em: <span th:text="${character.creationDate}"></span></p>
+        <hr/>
+    </div>
+    
+    <div th:if="${#lists.isEmpty(characters)}">
+        <p>Nenhum personagem cadastrado.</p>
+    </div>
+</body>
+</html>

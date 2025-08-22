@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Novo Personagem</title>
+</head>
+<body>
+    <h1>Criar Personagem</h1>
+    
+    <form th:object="${character}" method="post">
+        <div>
+            <label>Nome:</label>
+            <input type="text" th:field="*{name}" />
+            <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+        </div>
+        
+        <div>
+            <label>Espécie:</label>
+            <select th:field="*{species}">
+                <option value="">Selecione</option>
+                <option th:each="s : ${species}" th:value="${s}" th:text="${s}"></option>
+            </select>
+            <span th:if="${#fields.hasErrors('species')}" th:errors="*{species}"></span>
+        </div>
+        
+        <div>
+            <label>Nível Inicial:</label>
+            <input type="number" th:field="*{startingLevel}" min="1" max="100" />
+            <span th:if="${#fields.hasErrors('startingLevel')}" th:errors="*{startingLevel}"></span>
+        </div>
+        
+        <div>
+            <label>Habilidade Especial:</label>
+            <input type="text" th:field="*{specialAbility}" maxlength="60" />
+            <span th:if="${#fields.hasErrors('specialAbility')}" th:errors="*{specialAbility}"></span>
+        </div>
+        
+        <div>
+            <label>Biografia:</label>
+            <textarea th:field="*{bio}" maxlength="280"></textarea>
+            <span th:if="${#fields.hasErrors('bio')}" th:errors="*{bio}"></span>
+        </div>
+        
+        <div>
+            <label>Data de Criação:</label>
+            <input type="date" th:field="*{creationDate}" />
+            <span th:if="${#fields.hasErrors('creationDate')}" th:errors="*{creationDate}"></span>
+        </div>
+        
+        <button type="submit">Criar</button>
+        <a href="/characters">Cancelar</a>
+    </form>
+</body>
+</html>
